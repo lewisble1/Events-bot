@@ -24,7 +24,10 @@ This project starts from `main.py` and reads its Discord bot token from the `DIS
 
    ```text
    DISCORD_TOKEN=your_actual_discord_bot_token
+   GUILD_ID=your_discord_server_id
    ```
+
+   `GUILD_ID` is optional, but recommended for immediate slash-command updates. Enable Developer Mode in Discord to copy the server ID.
 
    Do not add quotes around the value unless the panel specifically requires them, and never put the real token in GitHub.
 6. Save the settings and start the server. Check the full console output from the beginning of startup, not only the final automatic-restart notice.

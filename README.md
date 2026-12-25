@@ -8,7 +8,7 @@ A small Discord bot with a clean FAQ command and bot-update announcements.
 - `/information` — compatibility alias for `/faq1`.
 - `/announce-update` — lets server managers post a formatted bot update.
 
-`/faq1` and `/information` only work in a channel named `faq` (or `faqs`) unless `FAQ_CHANNEL_ID` is set.
+`/faq1` and `/information` work in any channel.
 Updates are posted in `bot-updates` or `announcements` unless `BOT_UPDATES_CHANNEL_ID` is set.
 
 ## Requirements
@@ -40,8 +40,9 @@ Updates are posted in `bot-updates` or `announcements` unless `BOT_UPDATES_CHANN
 
 ```text
 DISCORD_TOKEN=
+GUILD_ID=
 FAQ_CHANNEL_ID=
 BOT_UPDATES_CHANNEL_ID=
 ```
 
-Channel IDs are optional. If used, enable Discord Developer Mode, copy the channel ID, and set the matching environment variable.
+`GUILD_ID` is optional and makes slash commands appear in one server immediately. `FAQ_CHANNEL_ID` is legacy and no longer required for FAQ commands.

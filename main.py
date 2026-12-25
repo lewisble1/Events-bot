@@ -11,7 +11,6 @@ load_env = load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("faq_bot")
 
-FAQ_CHANNEL_NAMES = ("faq", "faqs", "frequently-asked-questions")
 UPDATE_CHANNEL_NAMES = ("bot-updates", "bot-announcements", "announcements")
 
 
@@ -38,8 +37,17 @@ def find_channel(guild: discord.Guild, configured_id: int | None, names: tuple[s
 
 class FAQBot(commands.Bot):
     async def setup_hook(self) -> None:
-        synced = await self.tree.sync()
-        log.info("Synced %d application command(s)", len(synced))
+        guild_id = os.getenv("GUILD_ID", "").strip()
+        if guild_id:
+            try:
+                guild = discord.Object(id=int(guild_id))
+            except ValueError:
+                raise SystemExit("GUILD_ID must contain a numeric Discord guild ID.")
+            synced = await self.tree.sync(guild=guild)
+            log.info("Synced %d application command(s) to guild %s", len(synced), guild_id)
+        else:
+            synced = await self.tree.sync()
+            log.info("Synced %d global application command(s); guild sync can take up to an hour", len(synced))
 
 
 intents = discord.Intents.default()
@@ -75,21 +83,6 @@ async def send_faq(interaction: discord.Interaction) -> None:
     guild = interaction.guild
     if guild is None:
         await interaction.response.send_message("Use this command in a server.", ephemeral=True)
-        return
-
-    faq_channel_id = channel_id_from_env("FAQ_CHANNEL_ID")
-    faq_channel = find_channel(guild, faq_channel_id, FAQ_CHANNEL_NAMES)
-    if faq_channel is None:
-        await interaction.response.send_message(
-            "An FAQ channel named `faq` is not configured. Ask a server admin to set one.",
-            ephemeral=True,
-        )
-        return
-    if interaction.channel_id != faq_channel.id:
-        await interaction.response.send_message(
-            f"Please use `/faq1` in <#{faq_channel.id}>.",
-            ephemeral=True,
-        )
         return
 
     await interaction.response.send_message(embed=faq_embed())
