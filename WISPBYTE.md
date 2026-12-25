@@ -1,4 +1,4 @@
-# Deploying Chill Bot on Wispbyte
+# Deploying FAQ Bot on Wispbyte
 
 This project starts from `main.py` and reads its Discord bot token from the `DISCORD_TOKEN` environment variable.
 
@@ -35,6 +35,7 @@ This project starts from `main.py` and reads its Discord bot token from the `DIS
 - Invite it to the server with the `bot` and `applications.commands` OAuth scopes.
 - Create a `faq` channel and a `bot-updates` channel.
 - Grant the bot View Channel, Send Messages, and Embed Links in those channels.
+- `/faq1` shows the FAQ embed.
 - `/announce-update` requires the Manage Server permission.
 - Default gateway intents are sufficient.
 

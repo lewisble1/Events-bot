@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_env = load_dotenv()
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-log = logging.getLogger("chill_bot")
+log = logging.getLogger("faq_bot")
 
 FAQ_CHANNEL_NAMES = ("faq", "faqs", "frequently-asked-questions")
 UPDATE_CHANNEL_NAMES = ("bot-updates", "bot-announcements", "announcements")
@@ -36,25 +36,25 @@ def find_channel(guild: discord.Guild, configured_id: int | None, names: tuple[s
     return None
 
 
-class ChillBot(commands.Bot):
+class FAQBot(commands.Bot):
     async def setup_hook(self) -> None:
         synced = await self.tree.sync()
         log.info("Synced %d application command(s)", len(synced))
 
 
 intents = discord.Intents.default()
-bot = ChillBot(command_prefix="!", intents=intents)
+bot = FAQBot(command_prefix="!", intents=intents)
 
 
 def faq_embed() -> discord.Embed:
     embed = discord.Embed(
-        title="Server Information",
-        description="A relaxed little bot for useful info and bot updates. No event clutter here.",
+        title="Frequently Asked Questions",
+        description="Useful server information and bot updates.",
         color=discord.Color.blurple(),
     )
     embed.add_field(
         name="What can I do?",
-        value="Use `/information` in this FAQ channel to view this guide.",
+        value="Use `/faq1` in this FAQ channel to view this guide.",
         inline=False,
     )
     embed.add_field(
@@ -67,13 +67,11 @@ def faq_embed() -> discord.Embed:
         value="Ask a server staff member if you have a question that is not answered here.",
         inline=False,
     )
-    embed.set_footer(text="Stay chill")
+    embed.set_footer(text="FAQ")
     return embed
 
 
-@bot.tree.command(name="information", description="Show useful information about this bot")
-@app_commands.guild_only()
-async def information(interaction: discord.Interaction) -> None:
+async def send_faq(interaction: discord.Interaction) -> None:
     guild = interaction.guild
     if guild is None:
         await interaction.response.send_message("Use this command in a server.", ephemeral=True)
@@ -89,12 +87,24 @@ async def information(interaction: discord.Interaction) -> None:
         return
     if interaction.channel_id != faq_channel.id:
         await interaction.response.send_message(
-            f"Please use `/information` in <#{faq_channel.id}>.",
+            f"Please use `/faq1` in <#{faq_channel.id}>.",
             ephemeral=True,
         )
         return
 
     await interaction.response.send_message(embed=faq_embed())
+
+
+@bot.tree.command(name="faq1", description="Show frequently asked questions")
+@app_commands.guild_only()
+async def faq1(interaction: discord.Interaction) -> None:
+    await send_faq(interaction)
+
+
+@bot.tree.command(name="information", description="Show frequently asked questions")
+@app_commands.guild_only()
+async def information(interaction: discord.Interaction) -> None:
+    await send_faq(interaction)
 
 
 @bot.tree.command(name="announce-update", description="Post a bot update announcement")
@@ -177,7 +187,7 @@ async def on_app_command_error(
 @bot.event
 async def on_ready() -> None:
     await bot.change_presence(
-        activity=discord.Activity(type=discord.ActivityType.watching, name="for /information"),
+        activity=discord.Activity(type=discord.ActivityType.watching, name="for /faq1"),
         status=discord.Status.online,
     )
     log.info("Logged in as %s", bot.user)

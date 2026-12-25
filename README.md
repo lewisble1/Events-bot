@@ -1,13 +1,14 @@
-# Chill Bot
+# FAQ Bot
 
 A small Discord bot with a clean FAQ command and bot-update announcements.
 
 ## Features
 
-- `/information` — shows a chilled FAQ-style information embed.
+- `/faq1` — shows the FAQ embed.
+- `/information` — compatibility alias for `/faq1`.
 - `/announce-update` — lets server managers post a formatted bot update.
 
-`/information` only works in a channel named `faq` (or `faqs`) unless `FAQ_CHANNEL_ID` is set.
+`/faq1` and `/information` only work in a channel named `faq` (or `faqs`) unless `FAQ_CHANNEL_ID` is set.
 Updates are posted in `bot-updates` or `announcements` unless `BOT_UPDATES_CHANNEL_ID` is set.
 
 ## Requirements
