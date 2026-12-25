@@ -48,7 +48,7 @@ bot = ChillBot(command_prefix="!", intents=intents)
 
 def faq_embed() -> discord.Embed:
     embed = discord.Embed(
-        title="Chill Bot Information",
+        title="Server Information",
         description="A relaxed little bot for useful info and bot updates. No event clutter here.",
         color=discord.Color.blurple(),
     )
